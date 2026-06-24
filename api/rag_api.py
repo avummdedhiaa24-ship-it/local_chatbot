@@ -1,7 +1,9 @@
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from rag.config import PDF_FOLDER
+import os
 
 from rag.rag_engine import (
     RAGEngine
@@ -49,6 +51,21 @@ class FolderRequest(
     BaseModel
 ):
     folder: str
+
+
+@app.get("/", response_class=HTMLResponse)
+def read_root():
+
+    template_path = os.path.join(
+        os.path.dirname(__file__),
+        "templates",
+        "index.html"
+    )
+
+    with open(template_path, "r", encoding="utf-8") as f:
+        html_content = f.read()
+
+    return HTMLResponse(content=html_content)
 
 
 @app.get("/v1/models")

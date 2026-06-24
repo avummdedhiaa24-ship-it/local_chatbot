@@ -90,3 +90,14 @@ docker run -d -p 3000:8080 \
 ```
 
 After startup, navigate to `http://localhost:3000` in your browser, select `Local-RAG-Qwen` from the model list, and start chatting.
+
+---
+
+## Integrated Mockup Site & Floating Chat Widget
+
+This project includes a mockup of a public portal (an Indian Railways / IRCTC-inspired theme) served directly at the root of the RAG API (`http://localhost:8000/`).
+
+It features:
+- **AskDisha 2.0 Style Chat Widget**: A premium floating chat widget located in the bottom-right corner.
+- **Embedded Open WebUI**: Clicking the launcher button expands an overlay container that displays the actual running Open WebUI instance (`http://localhost:3000`) via an iframe. This allows users to access native Open WebUI chats, history, settings, and accounts directly within the mockup portal.
+- **Prerequisites**: Ensure both the RAG API server (`python run.py`) and the Open WebUI Docker container are running.
