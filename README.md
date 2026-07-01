@@ -75,10 +75,31 @@ By default, the server runs on `http://127.0.0.1:8000`.
 
 ---
 
-## Running with Open WebUI (Docker)
+## Running with Docker Compose (Recommended)
 
-To chat with your documents using a premium web interface, run the **Open WebUI** Docker container and point it to the local RAG API on port `8000` via the host bridge DNS:
+You can run both the local RAG FastAPI backend and the Open WebUI chatbot together using Docker Compose.
 
+1. **Start the stack**:
+   ```bash
+   docker compose up -d --build
+   ```
+   *Note: Ensure your local LLM (Ollama/Qwen) is running on port `12434` on the host.*
+
+2. **Access the chatbot**:
+   - The **Mockup passenger portal with the AskDisha 2.0 style floating chat widget** is served at: `http://localhost:8000`
+   - The standalone **Open WebUI dashboard** is served at: `http://localhost:3000`
+   - The widget in the portal dynamically loads the Open WebUI instance inside its iframe.
+
+---
+
+## Alternative: Running services individually
+
+### 1. Run the RAG Server locally
+```bash
+python run.py
+```
+
+### 2. Run Open WebUI in Docker
 ```bash
 docker run -d -p 3000:8080 \
   -e OPENAI_API_BASE_URL=http://host.docker.internal:8000/v1 \
@@ -89,7 +110,6 @@ docker run -d -p 3000:8080 \
   ghcr.io/open-webui/open-webui:latest
 ```
 
-After startup, navigate to `http://localhost:3000` in your browser, select `Local-RAG-Qwen` from the model list, and start chatting.
 
 ---
 
